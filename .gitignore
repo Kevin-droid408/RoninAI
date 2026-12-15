@@ -7,3 +7,8 @@ __pycache__/
 env/
 venv/
 .venv/
+
+#environmet variables / secrets
+.env
+.env.*
+!.env.exampe
