@@ -1,7 +1,9 @@
 import os
-from fastapi import APIRouter, FastAPI, WebSocket, Request, BackgroundTasks, HTTPException, WebSocketDisconnect
+from fastapi import APIRouter, Depends, FastAPI, WebSocket, Request, BackgroundTasks, HTTPException, WebSocketDisconnect
 import uuid
 from src.sockets.connection import ConnectionManager
+from src.sockets.utils import get_token
+
 
 chat = APIRouter()
 
@@ -44,13 +46,13 @@ manager = ConnectionManager()
 
 
 @chat.websocket("/chat")
-async def websocket_endpoint(websocket: WebSocket ):
+async def websocket_endpoint(websocket: WebSocket, token: str = Depends(get_token) ):
     await manager.connect(websocket)
     try:
         while True:
             data = await websocket.receive_text()
             print(data)
-            await manager.send_personal_message(f"Response: Simulating rrsponse from the GPT service", websocket)
+            await manager.send_personal_message(f"Response: Simulating response from the GPT service", websocket)
 
     except WebSocketDisconnect:
         manager.disconnect(websocket)
