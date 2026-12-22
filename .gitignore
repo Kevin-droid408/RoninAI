@@ -1,14 +1,16 @@
-#Python
-__pycache__/
-*.py[cod]
-*$py.class
+# Python virtual environment
+server/env/
 
-#virtual environment
-env/
-venv/
-.venv/
-
-#environmet variables / secrets
+# Environment variables
 .env
-.env.*
-!.env.exampe
+server/.env
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Node dependencies
+client/node_modules/
+
+# Build files
+client/dist/
